@@ -1,0 +1,28 @@
+:root { --ink:#102a33; --teal:#0b6e75; --mint:#e8f3f1; --line:#c9dedb; --red:#a4303f; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--mint); color:var(--ink); }
+.app { display:flex; min-height:100vh; }
+nav { width:200px; background:var(--ink); color:#fff; padding:24px 14px; display:flex; flex-direction:column; gap:4px; }
+nav strong { font-size:1.4rem; margin:0 10px 18px; }
+nav a { color:#fff; text-decoration:none; padding:10px; border-radius:6px; }
+nav a:hover, nav a.on { background:var(--teal); }
+nav form { margin-top:24px; }
+main { flex:1; padding:28px; min-width:0; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+.login { max-width:360px; margin:12vh auto; display:grid; gap:14px; border-top:8px solid var(--teal); }
+.login h1, .login p { margin:0; }
+label { display:grid; gap:5px; font-size:.9rem; }
+input, select { width:100%; padding:9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+button { padding:10px 16px; border:0; border-radius:6px; background:var(--teal); color:#fff; font:inherit; cursor:pointer; }
+.danger { background:var(--red); padding:5px 10px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; align-items:end; margin-bottom:22px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.stats a { color:inherit; text-decoration:none; }
+.stats b { display:block; font-size:2rem; color:var(--teal); }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { text-align:left; padding:11px; border-bottom:1px solid var(--line); }
+.actions { display:flex; gap:12px; align-items:center; }
+.actions form { margin:0; }
+.msg { background:#fff; border-left:5px solid var(--teal); padding:12px; }
+@media (max-width:700px) { .app { display:block; } nav { width:100%; flex-direction:row; flex-wrap:wrap; padding:12px; } nav strong { width:100%; margin-bottom:4px; } nav form { margin:0; } main { padding:16px; } }

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  {% for label, value, link in stats %}
+  <a class="card" href="{{ url_for('module', name=link) }}"><b>{{ value }}</b>{{ label }}</a>
+  {% endfor %}
+</div>
+<h2>Today's appointments</h2>
+<div class="scroll">
+<table>
+  <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th></tr>
+  {% for a in today %}
+  <tr><td>{{ a.time }}</td><td>{{ a.patient }}</td><td>{{ a.doctor }}</td><td>{{ a.status }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No appointments today. Book one from Appointments.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

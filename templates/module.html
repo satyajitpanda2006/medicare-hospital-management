@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ name|capitalize }}</h1>
+<form method="post" class="card grid">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  {% for col, label, type in fields %}
+  {% set current = row[col] if row else '' %}
+  <label>{{ label }}
+    {% if type in ['patients', 'doctors'] %}
+    <select name="{{ col }}" required>
+      <option value="">Select</option>
+      {% for o in options[type] %}<option value="{{ o.id }}" {{ 'selected' if o.id == current }}>{{ o.name }} (#{{ o.id }})</option>{% endfor %}
+    </select>
+    {% elif type is not string %}
+    <select name="{{ col }}">
+      {% for o in type %}<option {{ 'selected' if o == current }}>{{ o }}</option>{% endfor %}
+    </select>
+    {% else %}
+    <input name="{{ col }}" type="{{ type }}" value="{{ current }}" required {% if type == 'number' %}min="0" step="any"{% endif %}>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <button>{{ 'Save changes' if row else 'Add record' }}</button>
+  {% if row %}<a href="{{ url_for('module', name=name) }}">Cancel</a>{% endif %}
+</form>
+<div class="scroll">
+<table>
+  {% if rows %}
+  <tr>{% for k in rows[0].keys() %}<th>{{ k|capitalize }}</th>{% endfor %}<th>Actions</th></tr>
+  {% for r in rows %}
+  <tr>
+    {% for v in r %}<td>{{ v }}</td>{% endfor %}
+    <td class="actions">
+      <a href="{{ url_for('module', name=name, edit=r.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', name=name, item_id=r.id) }}" onsubmit="return confirm('Delete this record?')">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <button class="danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  {% else %}
+  <tr><td>No records yet. Add the first one above.</td></tr>
+  {% endif %}
+</table>
+</div>
+{% endblock %}

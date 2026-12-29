@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card login">
+  <h1>MediCare</h1>
+  <p>Log in to manage the hospital.</p>
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <label>Username <input name="username" required autofocus></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button>Log in</button>
+</form>
+{% endblock %}

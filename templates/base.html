@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'app' if session.user else 'guest' }}">
+  {% if session.user %}
+  <nav>
+    <strong>MediCare</strong>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% for m in ['patients','doctors','appointments','billing'] %}
+    <a href="{{ url_for('module', name=m) }}" class="{{ 'on' if name == m }}">{{ m|capitalize }}</a>
+    {% endfor %}
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="token" value="{{ session.token }}">
+      <button>Log out</button>
+    </form>
+  </nav>
+  {% endif %}
+  <main>
+    {% for msg in get_flashed_messages() %}<p class="msg" role="status">{{ msg }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
